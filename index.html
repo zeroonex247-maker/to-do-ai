@@ -142,12 +142,12 @@
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
               </svg>
             </button>
-            <label for="import-file-input" class="icon-btn icon-btn-sm" title="Import tasks (JSON)" role="button" tabindex="0" aria-label="Import tasks from JSON">
+            <button id="import-btn" class="icon-btn icon-btn-sm" type="button" title="Import tasks (JSON)" aria-label="Import tasks from JSON">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
               </svg>
-            </label>
-            <input id="import-file-input" type="file" accept="application/json,.json" hidden />
+            </button>
+            <input id="import-file-input" type="file" accept="application/json,.json" aria-label="Import tasks JSON file" hidden />
           </div>
         </div>
         <p class="shortcut-hint">
