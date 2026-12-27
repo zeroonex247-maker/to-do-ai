@@ -394,6 +394,7 @@
     themeIconMoon: document.getElementById("theme-icon-moon"),
     themeLabel: document.getElementById("theme-label"),
     exportBtn: document.getElementById("export-btn"),
+    importBtn: document.getElementById("import-btn"),
     importFileInput: document.getElementById("import-file-input"),
 
     viewTitle: document.getElementById("view-title"),
@@ -1146,14 +1147,21 @@
   // ========================================================================
   // Drawer (Task Details & Subtasks)
   // ========================================================================
+  function autoSizeDrawerTitle() {
+    el.drawerTitleInput.style.height = "auto";
+    el.drawerTitleInput.style.height = `${el.drawerTitleInput.scrollHeight}px`;
+  }
+
   function openDrawer(taskId) {
     selectedTaskId = taskId;
-    renderDrawerContent();
+    el.drawer.removeAttribute("inert");
     el.drawerBackdrop.hidden = false;
+    renderDrawerContent();
     requestAnimationFrame(() => {
       el.drawerBackdrop.classList.add("open");
       el.drawer.classList.add("open");
       el.drawer.setAttribute("aria-hidden", "false");
+      autoSizeDrawerTitle();
     });
   }
 
@@ -1161,10 +1169,11 @@
     selectedTaskId = null;
     el.drawer.classList.remove("open");
     el.drawer.setAttribute("aria-hidden", "true");
+    el.drawer.setAttribute("inert", "");
     el.drawerBackdrop.classList.remove("open");
     setTimeout(() => {
       if (!selectedTaskId) el.drawerBackdrop.hidden = true;
-    }, 240);
+    }, 280);
   }
 
   function renderDrawerContent() {
@@ -1173,6 +1182,7 @@
 
     el.drawerToggleComplete.className = `checkbox-btn priority-${task.priority}${task.completed ? " checked" : ""}`;
     el.drawerTitleInput.value = task.title;
+    autoSizeDrawerTitle();
     el.drawerStarBtn.classList.toggle("active", Boolean(task.important));
     el.drawerDateInput.value = task.dueDate || "";
     el.drawerTimeInput.value = task.dueTime || "";
@@ -1395,6 +1405,7 @@
     });
 
     el.exportBtn.addEventListener("click", exportTasksJson);
+    el.importBtn.addEventListener("click", () => el.importFileInput.click());
     el.importFileInput.addEventListener("change", (e) => importTasksJson(e.target.files[0]));
 
     // Composer
@@ -1454,8 +1465,15 @@
       toggleTaskImportant(selectedTaskId);
     });
     el.drawerTitleInput.addEventListener("input", (e) => {
-      const val = e.target.value.trim();
+      autoSizeDrawerTitle();
+      const val = e.target.value.replace(/\s+/g, " ").trim();
       if (val) updateSelectedTask({ title: val });
+    });
+    el.drawerTitleInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        el.drawerTitleInput.blur();
+      }
     });
     el.drawerDateInput.addEventListener("change", (e) => updateSelectedTask({ dueDate: e.target.value }));
     el.drawerTimeInput.addEventListener("change", (e) => updateSelectedTask({ dueTime: e.target.value }));

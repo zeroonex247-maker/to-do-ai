@@ -297,7 +297,7 @@
 
     <!-- Slide-over Details Drawer -->
     <div id="drawer-backdrop" class="drawer-backdrop" hidden aria-hidden="true"></div>
-    <aside id="task-drawer" class="task-drawer" aria-label="Task details" aria-hidden="true">
+    <aside id="task-drawer" class="task-drawer" aria-label="Task details" aria-hidden="true" inert>
       <div class="drawer-header">
         <h2 class="drawer-heading">Task details</h2>
         <button id="drawer-close-btn" class="icon-btn" type="button" aria-label="Close task details">
@@ -314,7 +314,7 @@
               <path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
-          <input id="drawer-title-input" class="drawer-title-input" type="text" maxlength="180" aria-label="Edit task title" />
+          <textarea id="drawer-title-input" class="drawer-title-input" rows="1" maxlength="180" aria-label="Edit task title"></textarea>
           <button id="drawer-star-btn" class="star-btn" type="button" aria-label="Toggle important">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
