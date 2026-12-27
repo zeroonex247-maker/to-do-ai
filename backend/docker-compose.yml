@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    container_name: todo-ai-api
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    env_file:
+      - .env.example
+    environment:
+      - NODE_ENV=production
+      - DATABASE_PATH=/app/data/todo_ai.sqlite
+    volumes:
+      - todo_ai_data:/app/data
+
+volumes:
+  todo_ai_data:

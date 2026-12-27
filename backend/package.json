@@ -1,0 +1,17 @@
+{
+  "name": "todo-ai-backend",
+  "version": "1.0.0",
+  "description": "End-to-end backend API for To-Do AI Android app — Auth, Sync, Consistency Engine, and Google Play Billing",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js",
+    "seed": "node src/db/seed.js"
+  },
+  "license": "MIT"
+}

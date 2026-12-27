@@ -2,3 +2,12 @@
 Thumbs.db
 *.log
 node_modules/
+
+# Backend secrets & local DB
+backend/.env
+backend/data/
+*.sqlite*
+# Android signing secrets
+mobile/android/key.properties
+*.jks
+*.keystore
